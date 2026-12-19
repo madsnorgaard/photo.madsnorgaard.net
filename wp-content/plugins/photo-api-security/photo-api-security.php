@@ -202,6 +202,10 @@ function pas_internal_token_bypass( $result, \WP_REST_Server $server, \WP_REST_R
         return $result;
     }
 
+    // Overwrite any client-supplied _pas_internal (query or body) so only a
+    // valid token can exempt a request from the rate limiter.
+    $request->set_param( '_pas_internal', false );
+
     // Read from wp-config.php constant or Docker environment variable.
     $expected = defined( 'PHOTO_API_INTERNAL_TOKEN' )
         ? PHOTO_API_INTERNAL_TOKEN
