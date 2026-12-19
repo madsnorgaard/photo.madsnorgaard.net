@@ -193,9 +193,14 @@ Everything version-pinned, everything watched — merging PRs is the whole job:
   pinned issue titled "Security audit: updates available". Optionally add a
   `WPSCAN_API_TOKEN` repo secret (free tier: wpscan.com) to also cross-check
   installed plugins against the WPScan vulnerability database.
-- **WP core minors** self-apply in production inside the `wp_html` volume
-  (e.g. the 7.0.2 image self-updated to 7.0.3); the image pin governs the
-  PHP runtime and fresh volumes.
+- **WP core does not update itself in production.** `DISALLOW_FILE_MODS`
+  disables the background updater, and the official image only copies core
+  into an empty `wp_html` volume, so bumping the image tag changes the PHP
+  runtime but leaves core files where they were. After merging an image
+  bump, run on the server:
+  `docker compose run --rm cli wp core update --version=<x.y.z>` and
+  `docker compose run --rm cli wp core update-db`, then check
+  `docker compose run --rm cli wp core version`.
 - **Admin access**: `/member` + `/wp-admin` sit behind Traefik basic auth
   (`WP_ADMIN_BASIC_AUTH` htpasswd entry in `.env`) — proxy-level protection
   replaced Wordfence 2026-08-11; bots never reach the login form.
