@@ -77,7 +77,7 @@ services:
        # blob:-URL iframe (frame-src), media upload processing runs in a blob:
        # Worker (worker-src), and media-library previews are blob: object URLs
        # (img-src/media-src). Without it wp-admin shows a blank grey editor canvas.
-       - "traefik.http.middlewares.photo-csp.headers.contentSecurityPolicy=default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://analytics.theazanianprepper.online; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://analytics.theazanianprepper.online; media-src 'self' blob: https:; frame-src 'self' blob: https:; worker-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; upgrade-insecure-requests"
+       - "traefik.http.middlewares.photo-csp.headers.contentSecurityPolicy=default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://analytics.madsnorgaard.net https://analytics.theazanianprepper.online; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://analytics.madsnorgaard.net https://analytics.theazanianprepper.online; media-src 'self' blob: https:; frame-src 'self' blob: https:; worker-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; upgrade-insecure-requests"
        - "traefik.http.routers.photo_madsnorgaard_wordpress.middlewares=photo-csp"
        # Admin surface behind proxy-level basic auth: bots and exploit probes
        # never reach a line of PHP. Replaces Wordfence's login heuristics.
