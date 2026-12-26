@@ -35,6 +35,7 @@ services:
 
 
    photo_madsnorgaard_wordpress:
+     mem_limit: 2g
      depends_on:
        - photo_madsnorgaard_db
      # Pinned exact tag (Dependabot bumps it). The tag governs PHP/Apache and
